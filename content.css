@@ -1,0 +1,200 @@
+/* OVERLAY STYLES */
+#km-sub-renderer {
+    position: absolute;
+    bottom: 10%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 9999;
+    pointer-events: none; /* Let clicks pass through to the video */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.km-sub-line {
+    background-color: var(--km-bg-color, transparent);
+    color: var(--km-text-color, #ffffff);
+    font-size: 32px;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.2;
+    padding: 0 16px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    text-shadow: 
+        2px 2px 0 var(--km-outline-color, #000), 
+        -2px -2px 0 var(--km-outline-color, #000), 
+        2px -2px 0 var(--km-outline-color, #000), 
+        -2px 2px 0 var(--km-outline-color, #000),
+        0 2px 0 var(--km-outline-color, #000),
+        2px 0 0 var(--km-outline-color, #000),
+        0 -2px 0 var(--km-outline-color, #000),
+        -2px 0 0 var(--km-outline-color, #000),
+        4px 4px 6px rgba(0,0,0,0.8);
+}
+
+/* EXPLORER PANEL STYLES */
+#km-sub-explorer-panel {
+    position: fixed !important;
+    top: 0 !important;
+    right: -400px !important;
+    left: auto !important; /* Nullify old position */
+    width: 380px !important;
+    height: 100vh !important;
+    background-color: #181818;
+    color: #fff;
+    z-index: 999999;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    border: none;
+    border-left: 1px solid #333;
+    font-family: 'Roboto', Arial, sans-serif;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: flex;
+    flex-direction: column;
+}
+#km-sub-explorer-panel.km-open {
+    right: 0 !important;
+}
+
+#km-explorer-header {
+    background: #0f0f0f;
+    padding: 15px 20px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: default; /* Not draggable anymore */
+}
+
+#km-explorer-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#km-explorer-settings-btn, #km-explorer-close {
+    transition: opacity 0.2s, transform 0.2s;
+    opacity: 0.7;
+}
+#km-explorer-settings-btn:hover, #km-explorer-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+#km-explorer-controls {
+    padding: 10px;
+    border-bottom: 1px solid #444;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.km-anchor-badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    background-color: #4CAF50;
+    display: none;
+}
+
+#km-sub-list {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#km-sub-list li {
+    padding: 10px 14px;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+#km-sub-list li:hover {
+    background-color: #2a2a2a;
+}
+/* Active line highlight for anchor points */
+#km-sub-list li.anchor {
+    border-left: 4px solid #FFC107; /* Yellowish */
+    background-color: #3a3311;
+    padding-left: 10px;
+}
+/* Live playback line highlight */
+#km-sub-list li.playing {
+    background-color: #2d4529; /* Nice dark green */
+    border-left: 4px solid #4CAF50;
+    padding-left: 10px;
+}
+
+.km-list-time {
+    color: #0bd;
+    font-size: 12px;
+    min-width: 50px;
+    margin-right: 15px;
+    user-select: none;
+}
+
+.km-list-text {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.4;
+    word-break: break-word; /* Important for long Sinhala text */
+}
+
+.km-sync-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.km-action-btn {
+    background-color: #222;
+    border: 1px solid #555;
+    color: white;
+    font-size: 10px;
+    padding: 3px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.km-action-btn:hover { background-color: #444; }
+
+.km-sync-btn { border-color: #4CAF50; color: #4CAF50; }
+.km-sync-btn:hover { background-color: rgba(76, 175, 80, 0.2); }
+
+.km-anchor-btn { border-color: #FFC107; color: #FFC107; }
+.km-anchor-btn:hover { background-color: rgba(255, 193, 7, 0.2); }
+
+/* Custom Scrollbar for Explorer */
+#km-sub-list::-webkit-scrollbar { width: 8px; }
+#km-sub-list::-webkit-scrollbar-track { background: #1a1a1a; }
+#km-sub-list::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
+#km-sub-list::-webkit-scrollbar-thumb:hover { background: #777; }
+
+/* Custom Explorer Button Styles */
+.ytp-km-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+    width: 44px !important;
+    cursor: pointer;
+    vertical-align: middle !important;
+    opacity: 0.9;
+}
+.ytp-km-button:hover {
+    opacity: 1;
+}
+.ytp-km-button svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+    flex: none;
+}

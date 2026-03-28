@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #1a1a1a;
+      color: #f1f1f1;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 10px;
+    }
+    .upload-btn-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      width: 100%;
+    }
+    .btn {
+      border: 1px solid #4CAF50;
+      color: white;
+      background-color: #4CAF50;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .upload-btn-wrapper:hover .btn {
+      background-color: #45a049;
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+    }
+    .upload-btn-wrapper input[type=file] {
+      font-size: 100px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #aaa;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎬 SubDnLk Player</h2>
+  <div class="upload-btn-wrapper">
+    <button class="btn">Upload .srt File</button>
+    <input type="file" id="srtFileInput" accept=".srt" />
+  </div>
+  <div id="status">Select an SRT file to inject into the active YouTube tab.</div>
+  <script src="popup.js"></script>
+</body>
+</html>
